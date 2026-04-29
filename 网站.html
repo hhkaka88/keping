@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三维数字化工作室 - 专业三维数字化解决方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <style>
+        model-viewer {
+            width: 100%;
+            height: 400px;
+            background-color: #f3f4f6;
+            border-radius: 1rem;
+        }
+        model-viewer .ar-button {
+            background-image: url(https://modelviewer.dev/assetsIControls.svg);
+            background-repeat: no-repeat;
+            background-size: 20px;
+            background-color: #fff;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 12px 16px 12px 40px;
+            font-family: Roboto, Regular, Helvetica, Neue, sans-serif;
+            font-size: 14px;
+            color:#4285f4;
+            height: 40px;
+            background-color: white;
+            border-radius: 20px;
+            border: 1px solid #DADCE0;
+            display: none;
+        }
+        model-viewer:not([camera-controls]) .ar-button {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            model-viewer .ar-button {
+                display: block;
+                top: auto;
+                bottom: 16px;
+                right: 16px;
+            }
+        }
+        .fullscreen-btn {
+            position: absolute;
+            top: 16px;
+            right: 80px;
+            background: white;
+            border: 1px solid #DADCE0;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #4285f4;
+            cursor: pointer;
+            z-index: 10;
+        }
+        model-viewer[ar] .fullscreen-btn {
+            right: 16px;
+        }
+        @media (max-width: 768px) {
+            .fullscreen-btn {
+                top: auto;
+                bottom: 16px;
+                right: 140px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-blue-600 text-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold">三维数字化工作室</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:underline">首页</a>
+                <a href="#services" class="hover:underline">服务领域</a>
+                <a href="#process" class="hover:underline">服务流程</a>
+                <a href="#contact" class="hover:underline">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏 -->
+    <section id="home" class="bg-gradient-to-br from-blue-500 to-blue-800 text-white pt-32 pb-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">精准三维扫描，解锁数字化无限可能</h1>
+            <p class="text-xl md:text-2xl mb-10 opacity-90">为工业设计、文物保护、家居定制提供专业三维数据解决方案</p>
+            <a href="#contact" class="bg-white text-blue-700 px-8 py-3 rounded-full font-semibold hover:shadow-xl transition-all">获取免费报价</a>
+        </div>
+    </section>
+
+    <!-- 服务领域 -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">核心服务领域</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <a href="#industry" class="block p-6 border rounded-xl shadow-sm hover:shadow-lg transition-all text-center cursor-pointer hover:border-blue-400">
+                    <img src="file:///C:\Users\86216\Desktop\00\01.jpg" alt="工业" class="w-full h-32 object-cover rounded-lg mb-3">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">工业</h3>
+                    <p class="text-gray-600 text-sm">高精度零件扫描与逆向建模，为工业制造提供精准数据支持</p>
+                    <span class="inline-block mt-2 text-blue-500 text-sm">了解更多 →</span>
+                </a>
+                <div class="p-6 border rounded-xl shadow-sm hover:shadow-md transition-shadow text-center">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=300&h=200&fit=crop" alt="建筑" class="w-full h-32 object-cover rounded-lg mb-3">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">建筑</h3>
+                    <p class="text-gray-600 text-sm">建筑三维扫描与BIM建模，助力建筑设计数字化转型</p>
+                </div>
+                <a href="#culture" class="block p-6 border rounded-xl shadow-sm hover:shadow-lg transition-all text-center cursor-pointer hover:border-blue-400">
+                    <img src="https://images.unsplash.com/photo-1569437061241-a848be43cc82?w=300&h=200&fit=crop" alt="文博" class="w-full h-32 object-cover rounded-lg mb-3">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">文博</h3>
+                    <p class="text-gray-600 text-sm">文物博物数字化保护与虚拟展示，永久留存文化遗产</p>
+                    <span class="inline-block mt-2 text-blue-500 text-sm">了解更多 →</span>
+                </a>
+                <div class="p-6 border rounded-xl shadow-sm hover:shadow-md transition-shadow text-center">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=300&h=200&fit=crop" alt="艺术" class="w-full h-32 object-cover rounded-lg mb-3">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">艺术</h3>
+                    <p class="text-gray-600 text-sm">雕塑艺术三维复制与数字创作，拓展艺术表现边界</p>
+                </div>
+                <div class="p-6 border rounded-xl shadow-sm hover:shadow-md transition-shadow text-center">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=200&fit=crop" alt="3D打印" class="w-full h-32 object-cover rounded-lg mb-3">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">3D打印</h3>
+                    <p class="text-gray-600 text-sm">从数据到实物的完整3D打印服务，快速成型制造</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工业详情 -->
+    <section id="industry" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-sm font-medium mb-4">核心业务</span>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">工业三维数字化解决方案</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">从零件扫描到逆向建模，提供一站式工业三维数字化服务，帮助企业缩短研发周期、降低成本、提升产品质量</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop" alt="工业扫描" class="rounded-2xl shadow-lg w-full">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">服务内容</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-white rounded-xl shadow-sm">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">高精度三维扫描</h4>
+                                <p class="text-gray-600 text-sm mt-1">采用顶级3D扫描仪，精度可达0.01mm，快速获取零件完整三维数据</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-4 bg-white rounded-xl shadow-sm">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">逆向工程建模</h4>
+                                <p class="text-gray-600 text-sm mt-1">专业工程师基于点云数据重构CAD模型，支持SolidWorks、UG、Catia等主流格式</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-4 bg-white rounded-xl shadow-sm">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">快速打样验证</h4>
+                                <p class="text-gray-600 text-sm mt-1">配合3D打印技术，快速制作样品进行功能验证，大幅缩短研发周期</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 应用场景 -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-8">典型应用场景</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">🏭</div>
+                        <h4 class="font-semibold text-gray-800">汽车零部件</h4>
+                        <p class="text-gray-500 text-sm mt-2">发动机零件、仪表盘、车灯等</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">⚙️</div>
+                        <h4 class="font-semibold text-gray-800">机械配件</h4>
+                        <p class="text-gray-500 text-sm mt-2">齿轮、轴承、法兰等标准件</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">🔧</div>
+                        <h4 class="font-semibold text-gray-800">模具制造</h4>
+                        <p class="text-gray-500 text-sm mt-2">注塑模、冲压模、压铸模</p>
+                    </div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">✈️</div>
+                        <h4 class="font-semibold text-gray-800">航空航天</h4>
+                        <p class="text-gray-500 text-sm mt-2">精密零部件检测与逆向</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors">立即咨询工业解决方案</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文博详情 -->
+    <section id="culture" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-sm font-medium mb-4">文物数字化</span>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">文博三维数字化解决方案</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">通过高精度三维扫描技术，为文物、博物院藏品建立数字档案，实现永久保存与活化展示</p>
+            </div>
+            
+            <!-- 3D模型展示 -->
+            <div class="max-w-4xl mx-auto mb-12 relative">
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-6">交互式三维文物展示</h3>
+                <model-viewer
+                    id="cultureModel"
+                    src="./0.glb"
+                    alt="3D文物模型"
+                    auto-rotate
+                    camera-controls
+                    shadow-intensity="1"
+                    exposure="0.8"
+                    ar
+                    ar-modes="webxr scene-viewer quick-look">
+                    <div class="progress-bar hide" slot="progress-bar">
+                        <div class="update-bar"></div>
+                    </div>
+                    <button slot="ar-button" class="ar-button">
+                        AR预览
+                    </button>
+                </model-viewer>
+                <a href="https://4dscene.4dage.com/culturalrelics/henan/Model.html?m=9&v=1" target="_blank" class="fullscreen-btn">全屏预览</a>
+                <p class="text-center text-gray-500 mt-4 text-sm">拖动旋转 · 滚轮缩放 · 双击全屏</p>
+            </div>
+            
+            <script>
+                function toggleFullscreen() {
+                    const viewer = document.getElementById('cultureModel');
+                    if (viewer.requestFullscreen) {
+                        viewer.requestFullscreen();
+                    } else if (viewer.webkitRequestFullscreen) {
+                        viewer.webkitRequestFullscreen();
+                    }
+                }
+                
+                // 监听模型加载状态
+                const modelViewer = document.getElementById('cultureModel');
+                modelViewer.addEventListener('load', () => {
+                    console.log('模型加载成功');
+                });
+                modelViewer.addEventListener('error', (e) => {
+                    console.log('模型加载失败:', e);
+                    alert('模型加载失败，请检查文件路径是否正确');
+                });
+            </script>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">数字化保护方案</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">高精度三维扫描</h4>
+                                <p class="text-gray-600 text-sm mt-1">非接触式扫描，精度达0.05mm，1:1还原文物真实形态</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">数字存档与修复</h4>
+                                <p class="text-gray-600 text-sm mt-1">建立完整数字档案，为文物修复提供精确参考依据</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">虚拟展示与传播</h4>
+                                <p class="text-gray-600 text-sm mt-1">支持VR/AR展示，让文物焕发新活力，扩大文化传播</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?w=600&h=400&fit=crop" alt="文物数字化" class="rounded-2xl shadow-lg w-full">
+                </div>
+            </div>
+            
+            <!-- 案例展示 -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-8">典型应用案例</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">🏺</div>
+                        <h4 class="font-semibold text-gray-800">陶瓷器皿</h4>
+                        <p class="text-gray-500 text-sm mt-2">青花瓷、陶器等器型文物</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">🗿</div>
+                        <h4 class="font-semibold text-gray-800">石刻雕塑</h4>
+                        <p class="text-gray-500 text-sm mt-2">石雕佛像、碑刻拓印</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">⚱️</div>
+                        <h4 class="font-semibold text-gray-800">青铜器</h4>
+                        <p class="text-gray-500 text-sm mt-2">青铜鼎、编钟等礼器</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                        <div class="text-3xl mb-3">🎨</div>
+                        <h4 class="font-semibold text-gray-800">书画卷轴</h4>
+                        <p class="text-gray-500 text-sm mt-2">古画高清扫描与存档</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 专业软件入口 -->
+            <div class="mt-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">专业三维展示软件</h3>
+                <p class="text-gray-600 mb-6">使用专业软件进行高精度三维模型浏览与分析</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="file:///C:/Users/86216/Desktop/001/无标题.html" target="_blank" class="inline-flex items-center bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        打开文博3D展示
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm mt-4">* 点击按钮后，浏览器可能会提示安全警告，请允许访问即可</p>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors">立即咨询文博数字化方案</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务流程 -->
+    <section id="process" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">标准化服务流程</h2>
+            <ol class="max-w-3xl mx-auto space-y-6">
+                <li class="flex items-start space-x-4">
+                    <span class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</span>
+                    <div>
+                        <h4 class="font-semibold text-lg">需求沟通与样品接收</h4>
+                        <p class="text-gray-600">明确您的扫描精度、后续用途要求，接收实体样品或上门进行现场扫描。</p>
+                    </div>
+                </li>
+                <li class="flex items-start space-x-4">
+                    <span class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</span>
+                    <div>
+                        <h4 class="font-semibold text-lg">高精度扫描与点云处理</h4>
+                        <p class="text-gray-600">使用专业扫描设备获取样品点云数据，完成点云去噪、拼接、封装等预处理。</p>
+                    </div>
+                </li>
+                <li class="flex items-start space-x-4">
+                    <span class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</span>
+                    <div>
+                        <h4 class="font-semibold text-lg">逆向建模与数据交付</h4>
+                        <p class="text-gray-600">根据点云重构CAD模型，按您要求的格式（STL/STEP/IGS等）交付三维数据文件。</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">立即联系我们</h2>
+            <p class="mb-8 text-lg">咨询三维扫描服务，获取专属解决方案</p>
+            <div class="text-lg space-y-2">
+                <p>电话：138-XXXX-XXXX</p>
+                <p>邮箱：service@jingwei3d.com</p>
+                <p>地址：XX市XX高新区三维数字产业园</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-blue-950 text-gray-400 py-6 text-center">
+        <p>© 2026 精维三维扫描 版权所有</p>
+    </footer>
+</body>
+</html>
